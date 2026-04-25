@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>푸른촛불 — 청소년 노동권 보호단체</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue-deep: #042C53;
+    --blue-dark: #0C447C;
+    --blue-mid: #185FA5;
+    --blue-bright: #378ADD;
+    --blue-light: #85B7EB;
+    --blue-pale: #B5D4F4;
+    --blue-ghost: #E6F1FB;
+    --white: #FFFFFF;
+    --off-white: #F7F9FC;
+    --gray-light: #EEF1F5;
+    --gray-mid: #8895A7;
+    --gray-dark: #3A4553;
+    --text-main: #1A2535;
+    --text-sub: #4A5568;
+    --flame-gold: #E8A020;
+    --flame-warm: #F5C842;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    color: var(--text-main);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 3rem;
+    height: 64px;
+    background: rgba(4, 44, 83, 0.97);
+    backdrop-filter: blur(12px);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .nav-flame {
+    width: 28px;
+    height: 36px;
+  }
+
+  .nav-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.02em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--flame-warm); }
+
+  .nav-cta {
+    background: var(--blue-bright);
+    color: var(--white) !important;
+    padding: 7px 18px;
+    border-radius: 4px;
+    font-weight: 500 !important;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--blue-mid) !important; color: var(--white) !important; }
+
+  /* ── HERO ── */
+  #home {
+    min-height: 100vh;
+    background: linear-gradient(160deg, var(--blue-deep) 0%, #0a3a70 50%, #0d5195 100%);
+    display: flex;
+    align-items: center;
+    padding: 64px 0 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-pattern {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 20% 80%, rgba(55,138,221,0.12) 0%, transparent 50%),
+                      radial-gradient(circle at 80% 20%, rgba(55,138,221,0.08) 0%, transparent 40%);
+  }
+
+  .hero-grid-lines {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 4rem;
+    width: 100%;
+  }
+
+  .hero-text {}
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(55,138,221,0.2);
+    border: 1px solid rgba(133,183,235,0.3);
+    color: var(--blue-pale);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--flame-warm);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero-h1 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 3.2rem;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+  }
+
+  .hero-h1 em {
+    color: var(--flame-warm);
+    font-style: normal;
+  }
+
+  .hero-sub {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    max-width: 440px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--blue-bright);
+    color: var(--white);
+    border: none;
+    padding: 12px 28px;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    font-family: 'Noto Sans KR', sans-serif;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: #2a7bcc; transform: translateY(-1px); }
+
+  .btn-outline {
+    background: transparent;
+    color: rgba(255,255,255,0.85);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 12px 28px;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    font-family: 'Noto Sans KR', sans-serif;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+
+  .btn-outline:hover { border-color: rgba(255,255,255,0.7); color: var(--white); }
+
+  /* Hero illustration */
+  .hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .flame-illustration {
+    width: 260px;
+    height: 320px;
+    animation: float 4s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .hero-stats {
+    position: absolute;
+    bottom: 3rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 3rem;
+    z-index: 2;
+  }
+
+  .stat-item { text-align: center; }
+
+  .stat-num {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--white);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.04em;
+  }
+
+  .stat-divider {
+    width: 1px;
+    background: rgba(255,255,255,0.15);
+    height: 40px;
+    margin: auto 0;
+  }
+
+  /* ── SECTIONS GENERAL ── */
+  section { padding: 6rem 0; }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 3rem;
+  }
+
+  .section-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--blue-mid);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+
+  .section-desc {
+    font-size: 1rem;
+    color: var(--text-sub);
+    line-height: 1.9;
+    max-width: 640px;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--off-white);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+    margin-top: 3rem;
+  }
+
+  .about-text p {
+    font-size: 0.97rem;
+    color: var(--text-sub);
+    line-height: 1.95;
+    margin-bottom: 1.2rem;
+  }
+
+  .activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .activity-card {
+    background: var(--white);
+    border: 1px solid #DCE8F5;
+    border-left: 3px solid var(--blue-bright);
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+  }
+
+  .activity-card h4 {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--blue-dark);
+    margin-bottom: 0.35rem;
+  }
+
+  .activity-card p {
+    font-size: 0.83rem;
+    color: var(--text-sub);
+    line-height: 1.7;
+  }
+
+  .value-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .pill {
+    background: var(--blue-ghost);
+    color: var(--blue-dark);
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 5px 14px;
+    border-radius: 20px;
+  }
+
+  /* ── PETITION ── */
+  #petition {
+    background: var(--white);
+  }
+
+  .petition-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 5rem;
+    margin-top: 3rem;
+    align-items: start;
+  }
+
+  .petition-text {
+    font-size: 0.95rem;
+    color: var(--text-sub);
+    line-height: 1.95;
+  }
+
+  .petition-text p { margin-bottom: 1.1rem; }
+
+  .petition-highlight {
+    background: var(--blue-ghost);
+    border-left: 3px solid var(--blue-bright);
+    border-radius: 0 6px 6px 0;
+    padding: 1.2rem 1.4rem;
+    margin: 1.5rem 0;
+  }
+
+  .petition-highlight p {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: var(--blue-dark);
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .stat-box {
+    background: var(--blue-deep);
+    color: var(--white);
+    border-radius: 8px;
+    padding: 1.4rem 1.6rem;
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .stat-box .big-num {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--flame-warm);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .stat-box .stat-text {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.65;
+  }
+
+  .petition-form-box {
+    background: var(--off-white);
+    border: 1px solid #DCE8F5;
+    border-radius: 12px;
+    padding: 2rem;
+    position: sticky;
+    top: 90px;
+  }
+
+  .petition-form-box h3 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 0.4rem;
+  }
+
+  .petition-form-box .form-sub {
+    font-size: 0.83rem;
+    color: var(--gray-mid);
+    margin-bottom: 1.5rem;
+  }
+
+  .form-field {
+    margin-bottom: 1rem;
+  }
+
+  .form-field label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-sub);
+    margin-bottom: 0.35rem;
+  }
+
+  .form-field input, .form-field select {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #C8D9ED;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-family: 'Noto Sans KR', sans-serif;
+    color: var(--text-main);
+    background: var(--white);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+
+  .form-field input:focus, .form-field select:focus {
+    border-color: var(--blue-bright);
+    box-shadow: 0 0 0 3px rgba(55,138,221,0.12);
+  }
+
+  .checkbox-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 1.2rem;
+  }
+
+  .checkbox-row input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+    accent-color: var(--blue-bright);
+    flex-shrink: 0;
+  }
+
+  .checkbox-row label {
+    font-size: 0.8rem;
+    color: var(--text-sub);
+    line-height: 1.6;
+    cursor: pointer;
+  }
+
+  .btn-petition {
+    width: 100%;
+    background: var(--blue-mid);
+    color: var(--white);
+    border: none;
+    padding: 13px;
+    border-radius: 7px;
+    font-size: 0.97rem;
+    font-weight: 700;
+    font-family: 'Noto Sans KR', sans-serif;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn-petition:hover { background: var(--blue-dark); }
+
+  .signature-count {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 1rem;
+    background: var(--blue-ghost);
+    border-radius: 6px;
+    padding: 10px 14px;
+  }
+
+  .sig-bar-wrap {
+    flex: 1;
+    height: 6px;
+    background: var(--blue-pale);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .sig-bar {
+    height: 100%;
+    background: var(--blue-bright);
+    border-radius: 3px;
+    width: 0;
+    transition: width 1.5s cubic-bezier(.4,0,.2,1);
+  }
+
+  .sig-text {
+    font-size: 0.78rem;
+    color: var(--blue-dark);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  /* ── MEMBERSHIP ── */
+  #membership {
+    background: var(--off-white);
+  }
+
+  .membership-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .mem-card {
+    background: var(--white);
+    border: 1px solid #DCE8F5;
+    border-radius: 12px;
+    padding: 2rem 1.75rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .mem-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(24,95,165,0.1);
+  }
+
+  .mem-card.featured {
+    border-color: var(--blue-bright);
+    border-width: 2px;
+    position: relative;
+  }
+
+  .featured-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--blue-bright);
+    color: var(--white);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 14px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .mem-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--blue-ghost);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+  }
+
+  .mem-card h3 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 0.5rem;
+  }
+
+  .mem-card p {
+    font-size: 0.85rem;
+    color: var(--text-sub);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+  }
+
+  .mem-notice {
+    background: var(--blue-ghost);
+    border-radius: 8px;
+    padding: 1.2rem 1.4rem;
+    margin: 2.5rem 0 0;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .mem-notice svg { flex-shrink: 0; margin-top: 2px; }
+
+  .mem-notice p {
+    font-size: 0.85rem;
+    color: var(--blue-dark);
+    line-height: 1.75;
+    margin: 0;
+  }
+
+  /* ── DONATE ── */
+  #donate {
+    background: var(--blue-deep);
+    color: var(--white);
+  }
+
+  #donate .section-label { color: var(--blue-pale); }
+  #donate .section-title { color: var(--white); }
+  #donate .section-desc { color: rgba(255,255,255,0.65); }
+
+  .donate-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .donate-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 2rem;
+    transition: background 0.2s;
+  }
+
+  .donate-card:hover { background: rgba(255,255,255,0.1); }
+
+  .donate-card h3 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+
+  .donate-card p {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.8;
+    margin-bottom: 1.25rem;
+  }
+
+  .account-box {
+    background: rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.85);
+    line-height: 2;
+  }
+
+  .account-box strong {
+    color: var(--flame-warm);
+    font-weight: 700;
+  }
+
+  .btn-donate {
+    display: inline-block;
+    background: var(--flame-warm);
+    color: var(--blue-deep);
+    border: none;
+    padding: 11px 24px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    font-family: 'Noto Sans KR', sans-serif;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .btn-donate:hover { background: var(--flame-gold); }
+
+  /* ── BLOG ── */
+  #blog {
+    background: var(--white);
+  }
+
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.75rem;
+    margin-top: 3rem;
+  }
+
+  .blog-card {
+    border: 1px solid #E0EAF6;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+
+  .blog-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(24,95,165,0.1);
+  }
+
+  .blog-thumb {
+    height: 160px;
+    background: linear-gradient(135deg, var(--blue-ghost) 0%, var(--blue-pale) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .blog-thumb-pattern {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 30% 70%, rgba(55,138,221,0.2) 0%, transparent 60%);
+  }
+
+  .blog-thumb-icon {
+    position: relative;
+    z-index: 1;
+    color: var(--blue-mid);
+  }
+
+  .blog-body { padding: 1.25rem; }
+
+  .blog-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--blue-mid);
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  .blog-card h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.5;
+    margin-bottom: 0.6rem;
+  }
+
+  .blog-card p {
+    font-size: 0.82rem;
+    color: var(--text-sub);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .blog-meta {
+    font-size: 0.76rem;
+    color: var(--gray-mid);
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .blog-loading {
+    text-align: center;
+    padding: 3rem 0;
+    color: var(--gray-mid);
+    font-size: 0.9rem;
+  }
+
+  .blog-load-btn {
+    display: block;
+    margin: 2.5rem auto 0;
+    background: transparent;
+    color: var(--blue-mid);
+    border: 1.5px solid var(--blue-bright);
+    padding: 11px 36px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    font-family: 'Noto Sans KR', sans-serif;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .blog-load-btn:hover {
+    background: var(--blue-ghost);
+    color: var(--blue-dark);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0A1E35;
+    color: rgba(255,255,255,0.5);
+    padding: 3rem;
+    text-align: center;
+    font-size: 0.82rem;
+    line-height: 2;
+  }
+
+  footer strong { color: rgba(255,255,255,0.85); font-weight: 700; }
+  footer a { color: var(--blue-pale); text-decoration: none; }
+  footer a:hover { color: var(--white); }
+
+  /* ── MODAL OVERLAY ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(4,44,83,0.85);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+
+  .modal-overlay.active { display: flex; }
+
+  .modal-box {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 2.5rem;
+    max-width: 480px;
+    width: 100%;
+    text-align: center;
+    animation: modalIn 0.3s cubic-bezier(.4,0,.2,1);
+  }
+
+  @keyframes modalIn {
+    from { opacity: 0; transform: translateY(20px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .modal-icon {
+    width: 64px;
+    height: 64px;
+    background: var(--blue-ghost);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.25rem;
+  }
+
+  .modal-box h3 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 0.6rem;
+  }
+
+  .modal-box p {
+    font-size: 0.9rem;
+    color: var(--text-sub);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+  }
+
+  .btn-modal-close {
+    background: var(--blue-mid);
+    color: var(--white);
+    border: none;
+    padding: 11px 32px;
+    border-radius: 7px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    font-family: 'Noto Sans KR', sans-serif;
+    cursor: pointer;
+  }
+
+  /* membership modal */
+  .mem-form-field {
+    margin-bottom: 1rem;
+    text-align: left;
+  }
+  .mem-form-field label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-sub);
+    margin-bottom: 0.35rem;
+  }
+  .mem-form-field input, .mem-form-field select {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #C8D9ED;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-family: 'Noto Sans KR', sans-serif;
+    color: var(--text-main);
+    background: var(--white);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .mem-form-field input:focus { border-color: var(--blue-bright); }
+
+  /* scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s cubic-bezier(.4,0,.2,1), transform 0.7s cubic-bezier(.4,0,.2,1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* hamburger for mobile */
+  .nav-hamburger { display: none; }
+
+  @media (max-width: 800px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    .nav-hamburger { display: block; background: none; border: none; color: white; cursor: pointer; font-size: 1.4rem; }
+    .hero-content { grid-template-columns: 1fr; gap: 2rem; padding: 0 1.5rem; }
+    .hero-visual { display: none; }
+    .hero-h1 { font-size: 2.2rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .petition-layout { grid-template-columns: 1fr; gap: 2rem; }
+    .membership-grid { grid-template-columns: 1fr; }
+    .donate-grid { grid-template-columns: 1fr; }
+    .blog-grid { grid-template-columns: 1fr; }
+    .container { padding: 0 1.5rem; }
+    section { padding: 4rem 0; }
+    .hero-stats { gap: 1.5rem; bottom: 1.5rem; }
+    .stat-num { font-size: 1.4rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="#home" class="nav-logo">
+    <svg class="nav-flame" viewBox="0 0 28 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M14 2C14 2 6 10 6 18C6 22.4 9.6 26 14 26C18.4 26 22 22.4 22 18C22 10 14 2 14 2Z" fill="#378ADD"/>
+      <path d="M14 10C14 10 10 15 10 19C10 21.2 11.8 23 14 23C16.2 23 18 21.2 18 19C18 15 14 10 14 10Z" fill="#85B7EB"/>
+      <path d="M14 16C14 16 12 18.5 12 20C12 21.1 12.9 22 14 22C15.1 22 16 21.1 16 20C16 18.5 14 16 14 16Z" fill="#F5C842"/>
+      <rect x="11" y="26" width="6" height="8" rx="3" fill="#378ADD"/>
+    </svg>
+    <span class="nav-title">푸른촛불</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#home">홈</a></li>
+    <li><a href="#about">단체 소개</a></li>
+    <li><a href="#petition">서명운동</a></li>
+    <li><a href="#membership">회원 가입</a></li>
+    <li><a href="#donate">후원</a></li>
+    <li><a href="#blog">블로그</a></li>
+    <li><a href="#petition" class="nav-cta">서명하기</a></li>
+  </ul>
+  <button class="nav-hamburger" onclick="toggleMobileMenu()">☰</button>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge">청소년 노동권 보호단체</div>
+      <h1 class="hero-h1">꺼지지 않는<br><em>푸른 촛불</em>처럼<br>함께 켜나갑니다</h1>
+      <p class="hero-sub">현장연대를 기반으로 특성화고·마이스터고 학생들이 노동권을 보장받는 사회를 만들기 위해 노력하고 있습니다.</p>
+      <div class="hero-actions">
+        <a href="#petition" class="btn-primary">서명운동 참여하기</a>
+        <a href="#about" class="btn-outline">단체 알아보기</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <svg class="flame-illustration" viewBox="0 0 260 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Glow rings -->
+        <circle cx="130" cy="210" r="80" fill="rgba(55,138,221,0.06)"/>
+        <circle cx="130" cy="210" r="60" fill="rgba(55,138,221,0.07)"/>
+        <circle cx="130" cy="210" r="40" fill="rgba(55,138,221,0.08)"/>
+        <!-- Candle body -->
+        <rect x="108" y="195" width="44" height="90" rx="6" fill="#0C447C"/>
+        <rect x="108" y="195" width="44" height="14" rx="0" fill="#185FA5"/>
+        <!-- Wax drip -->
+        <path d="M108 220 Q100 230 102 250 L108 250 Z" fill="#0C447C" opacity="0.5"/>
+        <path d="M152 215 Q160 226 158 244 L152 244 Z" fill="#0C447C" opacity="0.4"/>
+        <!-- Wick -->
+        <rect x="128" y="178" width="4" height="20" rx="2" fill="#444"/>
+        <!-- Main flame outer -->
+        <path d="M130 50 C130 50 94 100 94 148 C94 170 110.5 190 130 190 C149.5 190 166 170 166 148 C166 100 130 50 130 50Z" fill="#185FA5"/>
+        <!-- Main flame mid -->
+        <path d="M130 80 C130 80 104 118 104 150 C104 167 116 180 130 180 C144 180 156 167 156 150 C156 118 130 80 130 80Z" fill="#378ADD"/>
+        <!-- Main flame inner -->
+        <path d="M130 110 C130 110 114 132 114 152 C114 162 121 170 130 170 C139 170 146 162 146 152 C146 132 130 110 130 110Z" fill="#85B7EB"/>
+        <!-- Core bright -->
+        <path d="M130 130 C130 130 120 145 120 155 C120 160.5 124.5 165 130 165 C135.5 165 140 160.5 140 155 C140 145 130 130 130 130Z" fill="#B5D4F4"/>
+        <!-- Hot core -->
+        <ellipse cx="130" cy="158" rx="7" ry="9" fill="#F5C842"/>
+        <ellipse cx="130" cy="161" rx="4" ry="5" fill="#FAE4A0"/>
+        <!-- Small side flames -->
+        <path d="M100 100 C100 100 88 115 88 127 C88 134 93 139 100 139 C107 139 112 134 112 127 C112 115 100 100 100 100Z" fill="#185FA5" opacity="0.6"/>
+        <path d="M160 108 C160 108 150 121 150 131 C150 137 154.5 141 160 141 C165.5 141 170 137 170 131 C170 121 160 108 160 108Z" fill="#185FA5" opacity="0.5"/>
+        <!-- Spark particles -->
+        <circle cx="118" cy="65" r="2.5" fill="#F5C842" opacity="0.8">
+          <animateMotion dur="2.5s" repeatCount="indefinite" path="M0,0 C-5,-20 -8,-30 -3,-50"/>
+          <animate attributeName="opacity" dur="2.5s" repeatCount="indefinite" values="0.8;0;0.8"/>
+        </circle>
+        <circle cx="142" cy="55" r="2" fill="#85B7EB" opacity="0.7">
+          <animateMotion dur="2s" repeatCount="indefinite" path="M0,0 C4,-15 6,-28 2,-44"/>
+          <animate attributeName="opacity" dur="2s" repeatCount="indefinite" values="0.7;0;0.7"/>
+        </circle>
+        <circle cx="130" cy="45" r="1.5" fill="#F5C842" opacity="0.9">
+          <animateMotion dur="1.8s" repeatCount="indefinite" path="M0,0 C-2,-12 0,-25 1,-38"/>
+          <animate attributeName="opacity" dur="1.8s" repeatCount="indefinite" values="0.9;0;0.9"/>
+        </circle>
+        <!-- Base plate -->
+        <ellipse cx="130" cy="284" rx="44" ry="8" fill="#042C53"/>
+        <ellipse cx="130" cy="282" rx="44" ry="8" fill="#0C447C"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num">125건</span>
+      <span class="stat-label">최근 5년 권익침해 보고</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-num">80%</span>
+      <span class="stat-label">관리 부실 연관 사안</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-num">現場</span>
+      <span class="stat-label">현장연대 중심 활동</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">단체 소개</p>
+      <h2 class="section-title">우리는 왜 활동하나요</h2>
+      <p class="section-desc">푸른촛불은 '현장연대'라는 가치를 중심으로, 특성화고·마이스터고 학생들이 청소년 노동권을 보장받는 사회를 만들기 위해 노력하고 있습니다.</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>현장실습생들과의 직접적인 교류, 정부 기관에 대한 정보 청구와 정책 제안, 민원 신청 등의 방법으로 실질적인 변화를 추구합니다.</p>
+        <p>정식 회원과 후원을 받고 있으며, 여러 재단들의 지원 사업을 통하여 활동을 이어나가고 있습니다.</p>
+        <div class="value-pills">
+          <span class="pill">현장연대</span>
+          <span class="pill">정책 제안</span>
+          <span class="pill">권리 교육</span>
+          <span class="pill">독립언론 협력</span>
+          <span class="pill">민원 지원</span>
+        </div>
+      </div>
+
+      <div class="activity-list reveal">
+        <div class="activity-card">
+          <h4>📋 특성화고/현장실습 바로알기</h4>
+          <p>현장실습 제도의 실태와 학생들이 알아야 할 권리를 정리하여 알기 쉽게 전달합니다.</p>
+        </div>
+        <div class="activity-card">
+          <h4>📄 계약서 시리즈 프로젝트</h4>
+          <p>근로계약서 작성법부터 부당한 조항 확인 방법까지, 청소년 노동자를 위한 계약 가이드를 제작합니다.</p>
+        </div>
+        <div class="activity-card">
+          <h4>📹 바디캠 의무화 서명운동</h4>
+          <p>현장실습생의 안전한 근무 환경을 위한 바디캠 부착 의무화를 촉구하는 서명운동을 진행 중입니다.</p>
+        </div>
+        <div class="activity-card">
+          <h4>📰 독립언론 협력 관계</h4>
+          <p>현장의 목소리가 사회에 올바르게 전달될 수 있도록 독립 언론과 협력 관계를 이어가고 있습니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PETITION -->
+<section id="petition">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">온라인 서명운동</p>
+      <h2 class="section-title">푸른촛불의 걸음에<br>함께해 주세요</h2>
+      <p class="section-desc">수천 명의 청소년 노동자를 도울 수 있습니다. 지금 서명으로 변화를 시작해 주세요.</p>
+    </div>
+
+    <div class="petition-layout">
+      <div class="petition-text reveal">
+        <h3 style="font-family:'Noto Serif KR',serif;font-size:1.3rem;font-weight:700;color:var(--text-main);margin-bottom:1rem;">현장실습생 바디캠 부착 의무화 서명운동</h3>
+
+        <p>사고는 갑자기 일어나지 않습니다. 한 번의 큰 사고가 발생하기 전, 그 뒤에는 수십 번의 작은 사고와 수백 번의 위험한 순간이 존재합니다.</p>
+
+        <div class="stat-box">
+          <span class="big-num">125건</span>
+          <span class="stat-text">최근 5년간 현장실습생 권익침해 사건이 공식 보고되었으며, 그 중 약 <strong style="color:var(--flame-warm)">80%</strong>는 관리 부실과 직접적으로 연결된 사안이었습니다.</span>
+        </div>
+
+        <p>문제는 우리가 그 '300번의 위험'을 거의 보지 못한다는 데 있습니다. 현장실습생들은 보호장비 없이 작업을 하거나, 충분한 교육 없이 기계를 다루고, 혼자 위험한 일을 맡는 상황에 놓이기도 합니다. 하지만 이런 상황은 대부분 기록되지 않습니다.</p>
+
+        <p><strong style="color:var(--text-main)">기록이 없으면, 책임도 남지 않습니다.</strong></p>
+
+        <p>사고가 발생하면 종종 이렇게 말합니다. "학생이 실수했다", "원래 그렇게 하던 작업이었다", "문제가 없었다." 그러나 실제로는 관리자가 없었거나, 보호장비가 지급되지 않았거나, 무리한 지시가 있었을 가능성이 큽니다.</p>
+
+        <div class="petition-highlight">
+          <p>사고가 발생한 뒤에야 대응하는 것이 맞습니까, 아니면 사고가 발생하기 전에 막는 것이 맞습니까?<br>그 해답은 생각보다 단순합니다. <strong>기록하는 것</strong>입니다.</p>
+        </div>
+
+        <p>현장실습생이 바디캠을 착용하면, 무리한 작업 지시나 보호장비 미지급, 관리자 부재와 같은 문제를 숨기기 어려워집니다. 이는 처벌을 위한 장치가 아니라, 위험을 줄이기 위한 최소한의 안전장치입니다.</p>
+
+        <p>우리는 감시를 원하지 않습니다. <strong style="color:var(--text-main)">우리는 안전을 원합니다.</strong> 우리는 단지 "위험을 기록할 수 있게 해달라"고 요구합니다.</p>
+
+        <p>지금 이 순간에도 누군가는 보호 없이 일하고 있습니다. 당신의 서명 하나가 기록을 만들고, 책임을 만들고, 안전을 만들 수 있습니다.</p>
+      </div>
+
+      <div class="reveal">
+        <div class="petition-form-box">
+          <h3>바디캠 의무화에 서명해 주세요</h3>
+          <p class="form-sub">모든 정보는 서명 집계 목적으로만 사용됩니다</p>
+
+          <div class="signature-count" id="sig-counter">
+            <div class="sig-bar-wrap">
+              <div class="sig-bar" id="sig-bar"></div>
+            </div>
+            <span class="sig-text" id="sig-text">0 / 1,000명</span>
+          </div>
+
+          <br>
+
+          <div class="form-field">
+            <label>이름 *</label>
+            <input type="text" id="p-name" placeholder="홍길동">
+          </div>
+          <div class="form-field">
+            <label>이메일 (선택)</label>
+            <input type="email" id="p-email" placeholder="example@email.com">
+          </div>
+          <div class="form-field">
+            <label>지역</label>
+            <select id="p-region">
+              <option value="">선택해주세요</option>
+              <option>서울</option><option>경기</option><option>인천</option>
+              <option>부산</option><option>대구</option><option>광주</option>
+              <option>대전</option><option>울산</option><option>세종</option>
+              <option>강원</option><option>충북</option><option>충남</option>
+              <option>전북</option><option>전남</option><option>경북</option>
+              <option>경남</option><option>제주</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>직업/신분</label>
+            <select id="p-role">
+              <option value="">선택해주세요</option>
+              <option>현장실습생</option><option>특성화고 재학생</option>
+              <option>마이스터고 재학생</option><option>졸업생</option>
+              <option>교사/교직원</option><option>학부모</option>
+              <option>일반 시민</option><option>기타</option>
+            </select>
+          </div>
+
+          <div class="checkbox-row">
+            <input type="checkbox" id="p-agree">
+            <label for="p-agree">현장실습생 바디캠 부착 의무화에 동의하며, 관련 정보 수집·활용에 동의합니다.</label>
+          </div>
+
+          <button class="btn-petition" onclick="submitPetition()">서명하기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEMBERSHIP -->
+<section id="membership">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">정식 회원 가입</p>
+      <h2 class="section-title">함께하는 힘이<br>변화를 만듭니다</h2>
+      <p class="section-desc">푸른촛불의 정식 회원이 되어 청소년 노동권 보호 활동에 직접 참여해 주세요.</p>
+    </div>
+
+    <div class="membership-grid reveal">
+      <div class="mem-card">
+        <div class="mem-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 12C14.7 12 17 9.7 17 7C17 4.3 14.7 2 12 2C9.3 2 7 4.3 7 7C7 9.7 9.3 12 12 12Z" fill="#185FA5"/>
+            <path d="M12 14C6.5 14 2 17.1 2 21V22H22V21C22 17.1 17.5 14 12 14Z" fill="#185FA5"/>
+          </svg>
+        </div>
+        <h3>일반 회원</h3>
+        <p>푸른촛불의 활동을 지지하고 소식을 받아보실 수 있습니다. 네이버 카페를 통해 회원들과 소통할 수 있습니다.</p>
+        <button class="btn-primary" style="font-size:0.85rem;padding:9px 20px;" onclick="openMemberModal()">회원 신청하기</button>
+      </div>
+
+      <div class="mem-card featured">
+        <div class="featured-badge">추천</div>
+        <div class="mem-icon" style="background:#E6F1FB;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L15.1 8.3L22 9.3L17 14.1L18.2 21L12 17.8L5.8 21L7 14.1L2 9.3L8.9 8.3L12 2Z" fill="#185FA5"/>
+          </svg>
+        </div>
+        <h3>정식 회원</h3>
+        <p>정기 활동에 참여하고 투표권 등 회원 권한을 갖습니다. 가입 후 24시간 이내 이메일로 고유번호가 발송됩니다.</p>
+        <button class="btn-primary" style="font-size:0.85rem;padding:9px 20px;" onclick="openMemberModal()">정식 가입하기</button>
+      </div>
+
+      <div class="mem-card">
+        <div class="mem-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M20 4H4C2.9 4 2 4.9 2 6V18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6C22 4.9 21.1 4 20 4Z" fill="#185FA5"/>
+            <path d="M22 8L12 13L2 8" stroke="white" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <h3>후원 회원</h3>
+        <p>정기 후원을 통해 활동을 지속시켜 주시는 소중한 분들입니다. 후원자 전용 소식지와 활동 보고서를 받아보실 수 있습니다.</p>
+        <a href="#donate" class="btn-primary" style="font-size:0.85rem;padding:9px 20px;display:inline-block;">후원하기</a>
+      </div>
+    </div>
+
+    <div class="mem-notice reveal">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="10" fill="#185FA5"/>
+        <path d="M12 8V12M12 16H12.01" stroke="white" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <p>회원 가입 이후 <strong>24시간 이내</strong>에 이메일로 회원 고유번호가 발송됩니다. 발송 후 <strong>48시간 이내</strong>에 푸른촛불 네이버 카페 가입을 완료해 주시기 바랍니다. 가입이 지연될 경우 고유번호가 만료될 수 있습니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DONATE -->
+<section id="donate">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">후원하기</p>
+      <h2 class="section-title">작은 불씨가 모여<br>큰 빛이 됩니다</h2>
+      <p class="section-desc">여러분의 후원이 청소년 노동자들의 권리를 지키는 활동의 원동력이 됩니다.</p>
+    </div>
+
+    <div class="donate-grid reveal">
+      <div class="donate-card">
+        <h3>🏦 온라인 후원 (계좌이체)</h3>
+        <p>아래 계좌로 후원금을 보내주시면 됩니다. 입금 후 카카오톡 또는 이메일로 연락 주시면 후원 확인서를 발급해 드립니다.</p>
+        <div class="account-box">
+          <strong>은행명</strong>&nbsp;&nbsp;&nbsp;카카오뱅크<br>
+          <strong>계좌번호</strong>&nbsp;&nbsp;&nbsp;3333-00-0000000 (예시)<br>
+          <strong>예금주</strong>&nbsp;&nbsp;&nbsp;푸른촛불<br>
+          <strong>이메일</strong>&nbsp;&nbsp;&nbsp;pureunchot@naver.com
+        </div>
+      </div>
+
+      <div class="donate-card">
+        <h3>📞 오프라인 후원 (전화)</h3>
+        <p>전화를 통한 후원 상담 및 정기 후원 신청이 가능합니다. 운영 시간: 평일 오전 10시 ~ 오후 6시</p>
+        <div class="account-box">
+          <strong>대표 연락처</strong>&nbsp;&nbsp;&nbsp;010-0000-0000 (예시)<br>
+          <strong>운영 시간</strong>&nbsp;&nbsp;&nbsp;평일 10:00 ~ 18:00<br>
+          <strong>카카오톡</strong>&nbsp;&nbsp;&nbsp;@푸른촛불
+        </div>
+        <br>
+        <a href="tel:010-0000-0000" class="btn-donate">전화로 후원 상담</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">블로그</p>
+      <h2 class="section-title">푸른촛불의 목소리</h2>
+      <p class="section-desc">현장의 이야기, 정책 분석, 활동 소식을 전합니다.</p>
+    </div>
+
+    <div class="blog-grid reveal" id="blog-grid">
+      <div class="blog-loading" style="grid-column: 1/-1;">
+        <p>블로그 포스트를 불러오는 중입니다...</p>
+      </div>
+    </div>
+
+    <button class="blog-load-btn" onclick="loadMorePosts()">더보기</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>청소년 노동권 보호단체 푸른촛불</strong></p>
+  <p>현장연대를 기반으로, 현장실습생을 도와 바람직한 청소년 노동권 문화 형성을 위해 노력하고 있습니다.</p>
+  <br>
+  <p>이메일: <a href="mailto:pureunchot@naver.com">pureunchot@naver.com</a> &nbsp;|&nbsp; 카카오톡: @푸른촛불</p>
+  <br>
+  <p style="font-size:0.75rem;color:rgba(255,255,255,0.3);">© 2025 푸른촛불. 모든 권리 보유.</p>
+</footer>
+
+<!-- MEMBERSHIP MODAL -->
+<div class="modal-overlay" id="member-modal">
+  <div class="modal-box" style="max-width:520px;">
+    <h3>정식 회원 가입 신청</h3>
+    <p style="color:var(--text-sub);font-size:0.88rem;margin-bottom:1.5rem;">가입 후 24시간 이내 이메일로 고유번호가 발송됩니다</p>
+    <div class="mem-form-field">
+      <label>이름 *</label>
+      <input type="text" id="m-name" placeholder="홍길동">
+    </div>
+    <div class="mem-form-field">
+      <label>이메일 *</label>
+      <input type="email" id="m-email" placeholder="example@email.com">
+    </div>
+    <div class="mem-form-field">
+      <label>연락처 *</label>
+      <input type="tel" id="m-phone" placeholder="010-0000-0000">
+    </div>
+    <div class="mem-form-field">
+      <label>소속 (학교명 또는 직업)</label>
+      <input type="text" id="m-school" placeholder="○○특성화고등학교">
+    </div>
+    <div class="mem-form-field">
+      <label>가입 동기 (간략히)</label>
+      <input type="text" id="m-reason" placeholder="청소년 노동권에 관심이 있어서...">
+    </div>
+    <br>
+    <div style="display:flex;gap:0.75rem;">
+      <button class="btn-modal-close" style="flex:1;background:var(--gray-light);color:var(--text-main);" onclick="closeMemberModal()">취소</button>
+      <button class="btn-modal-close" style="flex:2;" onclick="submitMembership()">가입 신청하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="success-modal">
+  <div class="modal-box">
+    <div class="modal-icon">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+        <path d="M20 6L9 17L4 12" stroke="#185FA5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h3 id="success-title">서명이 완료되었습니다!</h3>
+    <p id="success-msg">소중한 서명 감사합니다. 함께라면 변화를 만들 수 있습니다.</p>
+    <button class="btn-modal-close" onclick="closeSuccessModal()">확인</button>
+  </div>
+</div>
+
+<script>
+// ── SCROLL REVEAL
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), 80);
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(r => observer.observe(r));
+
+// ── SIGNATURE COUNTER ANIMATION
+let currentSigs = 412;
+const goalSigs = 1000;
+
+function updateSigCounter() {
+  document.getElementById('sig-text').textContent = currentSigs.toLocaleString() + ' / ' + goalSigs.toLocaleString() + '명';
+  setTimeout(() => {
+    document.getElementById('sig-bar').style.width = (currentSigs / goalSigs * 100) + '%';
+  }, 300);
+}
+setTimeout(updateSigCounter, 600);
+
+// ── PETITION SUBMIT
+function submitPetition() {
+  const name = document.getElementById('p-name').value.trim();
+  const agree = document.getElementById('p-agree').checked;
+  if (!name) { alert('이름을 입력해주세요.'); return; }
+  if (!agree) { alert('동의 항목에 체크해주세요.'); return; }
+  currentSigs++;
+  updateSigCounter();
+  document.getElementById('p-name').value = '';
+  document.getElementById('p-email').value = '';
+  document.getElementById('p-agree').checked = false;
+  showSuccess('서명이 완료되었습니다!', name + '님의 소중한 서명 감사합니다.\n함께라면 반드시 변화를 만들 수 있습니다.');
+}
+
+// ── MEMBERSHIP MODAL
+function openMemberModal() {
+  document.getElementById('member-modal').classList.add('active');
+}
+function closeMemberModal() {
+  document.getElementById('member-modal').classList.remove('active');
+}
+function submitMembership() {
+  const name = document.getElementById('m-name').value.trim();
+  const email = document.getElementById('m-email').value.trim();
+  if (!name || !email) { alert('이름과 이메일을 입력해주세요.'); return; }
+  closeMemberModal();
+  showSuccess('가입 신청이 완료되었습니다!', name + '님, 신청해 주셔서 감사합니다.\n24시간 이내에 ' + email + ' 로 회원 고유번호를 발송해 드립니다.');
+}
+
+// ── SUCCESS MODAL
+function showSuccess(title, msg) {
+  document.getElementById('success-title').textContent = title;
+  document.getElementById('success-msg').textContent = msg;
+  document.getElementById('success-modal').classList.add('active');
+}
+function closeSuccessModal() {
+  document.getElementById('success-modal').classList.remove('active');
+}
+
+// Close modals on overlay click
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', function(e) {
+    if (e.target === this) this.classList.remove('active');
+  });
+});
+
+// ── BLOG POSTS (mock data — replace with API/RSS)
+const blogPosts = [
+  {
+    tag: '활동 보고',
+    title: '2025년 현장실습 실태조사 중간 보고',
+    excerpt: '올해 상반기 특성화고 학생 200명을 대상으로 진행한 현장실습 실태조사의 중간 결과를 공유합니다. 응답자의 42%가 계약서 미교부 경험이 있다고 답했습니다.',
+    date: '2025.05.12',
+    readTime: '5분'
+  },
+  {
+    tag: '정책 분석',
+    title: '현장실습 안전 의무화 개정안, 무엇이 달라지나',
+    excerpt: '교육부가 발표한 현장실습 운영 지침 개정안의 핵심 내용을 분석하고, 실질적인 개선 여부를 짚어봅니다. 바디캠 관련 조항은 아직 포함되지 않아 아쉬움이 남습니다.',
+    date: '2025.04.28',
+    readTime: '7분'
+  },
+  {
+    tag: '청소년 이야기',
+    title: '"그냥 참았어요" — 현장실습생 인터뷰 모음',
+    excerpt: '3개월 간 진행한 현장실습생 심층 인터뷰 시리즈. 구체적인 사례와 증언을 통해 현장의 현실을 가감 없이 담았습니다.',
+    date: '2025.04.10',
+    readTime: '12분'
+  },
+  {
+    tag: '캠페인',
+    title: '바디캠 서명운동 400명 돌파 — 다음 목표를 향해',
+    excerpt: '지난 달 시작한 현장실습생 바디캠 부착 의무화 서명운동이 400명을 넘어섰습니다. 서명에 참여해주신 모든 분들께 감사드립니다.',
+    date: '2025.03.30',
+    readTime: '3분'
+  },
+  {
+    tag: '권리 교육',
+    title: '현장실습 계약서, 이것만은 꼭 확인하세요',
+    excerpt: '근로계약서에 반드시 포함되어야 하는 항목과 서명 전 확인해야 할 핵심 체크리스트를 정리했습니다. 부당한 조항을 발견했다면 즉시 문의하세요.',
+    date: '2025.03.18',
+    readTime: '8분'
+  },
+  {
+    tag: '연대 활동',
+    title: '청소년 노동인권 연대 네트워크 창립 행사 참여 후기',
+    excerpt: '지난달 서울에서 열린 청소년 노동인권 연대 네트워크 창립 행사에 참여하였습니다. 다양한 단체들과의 연대 가능성을 확인할 수 있는 자리였습니다.',
+    date: '2025.02.22',
+    readTime: '4분'
+  }
+];
+
+let postsShown = 3;
+
+function renderPosts(posts) {
+  const grid = document.getElementById('blog-grid');
+  grid.innerHTML = '';
+  const icons = ['📋','📰','💬','📹','📚','🤝'];
+  posts.slice(0, postsShown).forEach((p, i) => {
+    grid.innerHTML += `
+      <div class="blog-card">
+        <div class="blog-thumb">
+          <div class="blog-thumb-pattern"></div>
+          <span class="blog-thumb-icon" style="font-size:2rem;">${icons[i % icons.length]}</span>
+        </div>
+        <div class="blog-body">
+          <span class="blog-tag">${p.tag}</span>
+          <h3>${p.title}</h3>
+          <p>${p.excerpt}</p>
+          <div class="blog-meta">
+            <span>${p.date}</span>
+            <span>읽는 시간 ${p.readTime}</span>
+          </div>
+        </div>
+      </div>
+    `;
+  });
+}
+
+function loadMorePosts() {
+  postsShown = Math.min(postsShown + 3, blogPosts.length);
+  renderPosts(blogPosts);
+  if (postsShown >= blogPosts.length) {
+    document.querySelector('.blog-load-btn').style.display = 'none';
+  }
+}
+
+renderPosts(blogPosts);
+
+// ── MOBILE MENU
+function toggleMobileMenu() {
+  const links = document.querySelector('.nav-links');
+  if (links.style.display === 'flex') {
+    links.style.display = 'none';
+  } else {
+    links.style.cssText = 'display:flex;flex-direction:column;position:fixed;top:64px;left:0;right:0;background:rgba(4,44,83,0.98);padding:1.5rem 2rem;gap:1.25rem;z-index:999;';
+  }
+}
+
+// Close mobile menu on link click
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', () => {
+    const links = document.querySelector('.nav-links');
+    if (window.innerWidth <= 800) links.style.display = 'none';
+  });
+});
+
+// ── NAV ACTIVE STATE
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('main-nav');
+  if (window.scrollY > 50) {
+    nav.style.boxShadow = '0 2px 20px rgba(0,0,0,0.3)';
+  } else {
+    nav.style.boxShadow = 'none';
+  }
+});
+</script>
+</body>
+</html>
